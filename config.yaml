@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: komaflow-indexer
+description: Envio HyperIndex indexer for Koma protocol (KOMA token)
+contracts:
+  - name: Koma
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Minted(address indexed to, uint256 amount)"
+      - event: "Burned(address indexed from, uint256 amount)"
+      - event: "Transfer(address indexed from, address indexed to, uint256 value)"
+      - event: "Blacklisted(address indexed account)"
+      - event: "UnBlacklisted(address indexed account)"
+      - event: "BlacklisterChanged(address indexed newBlacklister)"
+      - event: "Upgraded(address indexed implementation)"
+chains:
+  - id: 421614 # Arbitrum Sepolia
+    start_block: 229407940
+    contracts:
+      - name: Koma
+        address:
+          - 0xD5EA29d17A8ad6359b64Dee8994AF9250B4d86B9
+address_format: lowercase

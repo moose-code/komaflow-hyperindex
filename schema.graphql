@@ -1,0 +1,59 @@
+type Minted {
+  id: ID!
+  to: String!
+  amount: BigInt!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type Burned {
+  id: ID!
+  from: String!
+  amount: BigInt!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type Transfer {
+  id: ID!
+  from: String!
+  to: String!
+  amount: BigInt!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type Blacklisted {
+  id: ID!
+  account: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type UnBlacklisted {
+  id: ID!
+  account: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type BlacklisterChanged {
+  id: ID!
+  newBlacklister: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
+
+type Upgraded {
+  id: ID!
+  implementation: String!
+  block_number: BigInt!
+  timestamp: BigInt!
+  log_index: BigInt!
+}
